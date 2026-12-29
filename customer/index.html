@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f7f3">
+
+    <title>My Rewards</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.js"></script>
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+    <section id="unsupported" class="unsupported hidden">
+        <div class="brand-mark">R</div>
+        <h1>Mobile access only.</h1>
+        <p>Please open your rewards account on a mobile device.</p>
+    </section>
+
+    <main id="app" class="app hidden">
+
+        <header class="topbar">
+            <a href="index.html" class="brand">
+                <span class="brand-mark">R</span>
+                <span>REWARDS</span>
+            </a>
+
+            <span class="member-label">MEMBER</span>
+        </header>
+
+        <section class="welcome">
+            <p class="eyebrow">YOUR MEMBERSHIP</p>
+            <h1>Good to have<br>you here.</h1>
+            <p class="muted">Your rewards, thoughtfully collected.</p>
+        </section>
+
+        <section class="balance">
+            <div class="balance-top">
+                <span>AVAILABLE BALANCE</span>
+                <span class="gold-label">MEMBER</span>
+            </div>
+
+            <div class="balance-number">
+                <span id="points">0</span>
+                <span>PTS</span>
+            </div>
+
+            <div class="balance-bottom">
+                <span>Your rewards account</span>
+                <span id="memberId">MEMBER</span>
+            </div>
+        </section>
+
+        <section class="scan-section">
+            <p class="eyebrow">POINT TRANSACTIONS</p>
+            <h2>Scan a QR code.</h2>
+            <p class="muted">
+                Scan the code provided by an authorized administrator
+                to collect or deduct points.
+            </p>
+
+            <button id="scanButton" class="primary-button">
+                Scan QR code
+            </button>
+        </section>
+
+        <section id="scanner" class="scanner hidden">
+            <div class="scanner-heading">
+                <h2>Scan QR code</h2>
+                <button id="closeScanner" class="close-button" aria-label="Close scanner">×</button>
+            </div>
+
+            <div class="video-container">
+                <video id="video" playsinline muted></video>
+                <div class="scan-frame"></div>
+            </div>
+
+            <p id="scannerStatus" class="scanner-status">
+                Preparing camera...
+            </p>
+        </section>
+
+        <section id="result" class="result hidden">
+            <p class="eyebrow">TRANSACTION RESULT</p>
+            <h2 id="resultTitle">Points updated</h2>
+            <div id="resultAmount" class="result-amount"></div>
+            <p id="resultDescription" class="muted"></p>
+            <button id="resultDone" class="primary-button">
+                Continue
+            </button>
+        </section>
+
+        <section class="activity-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR ACCOUNT</p>
+                    <h2>Recent activity</h2>
+                </div>
+            </div>
+
+            <div id="history" class="history"></div>
+        </section>
+
+        <footer>
+            <span>MADE FOR MEMBERS</span>
+            <span>REWARDS</span>
+        </footer>
+
+    </main>
+</body>
+
+</html>
